@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B.1 Background &amp; Popularity — C# Blazor</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a class="brand" href="index.html">TPL 6213 · Blazor</a>
+      <nav aria-label="Main Navigation">
+        <a href="index.html">M1 Proposal</a>
+        <a href="background.html">B.1 Background &amp; Popularity</a>
+        <a href="sample-sources.html">Sample App Sources</a>
+        <a href="roadmap.html">Site Structure &amp; Plan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">Section B.1 · M1 Evidence</span>
+      <h1>Background &amp; Two-Source Popularity</h1>
+      <p>Initial M1 outline for C#, Blazor, and ASP.NET Core, including two independent popularity sources[cite: 1, 2].</p>
+    </section>
+
+    <section class="card">
+      <h2>Popularity Evidence (Two Independent Sources)</h2>
+      <p>
+        For M1, include statistics or charts from at least two independent sources, state how each collected data,
+        note potential bias, and summarize your conclusion[cite: 2].
+      </p>
+
+      <div class="btn-group" role="tablist" aria-label="Popularity Sources">
+        <button class="tab-btn active" data-source="so" type="button">Source 1: Developer Survey</button>
+        <button class="tab-btn" data-source="tiobe" type="button">Source 2: Language Index</button>
+      </div>
+
+      <div class="source-panel" data-panel="so">
+        <h3>Source 1 — Developer Survey (e.g., Stack Overflow / JetBrains)</h3>
+        <ul>
+          <li><strong>Metric &amp; Figure:</strong> <em>[Insert latest C# / ASP.NET Core / Blazor % from your chosen survey]</em></li>
+          <li><strong>Data Collection Method:</strong> Voluntary respondent survey distributed to developers online.</li>
+          <li><strong>Potential Bias:</strong> Self-selection bias and platform/community skew toward respondents who take the survey.</li>
+        </ul>
+      </div>
+
+      <div class="source-panel" data-panel="tiobe" style="display: none;">
+        <h3>Source 2 — Programming Language Index (e.g., TIOBE / PYPL)</h3>
+        <ul>
+          <li><strong>Metric &amp; Figure:</strong> <em>[Insert latest C# rank / rating % and date from the index]</em></li>
+          <li><strong>Data Collection Method:</strong> Aggregated search engine query counts, course/tutorial searches, or developer traffic formulas.</li>
+          <li><strong>Potential Bias:</strong> Reflects search/query activity rather than active production code volume or specific web framework share.</li>
+        </ul>
+      </div>
+
+      <div class="callout">
+        <strong>M1 Conclusion Summary:</strong> <em>[State whether C# and Blazor/ASP.NET Core show strong or steady adoption across both sources and justify why.]</em>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Planned B.1 Subtopics</h2>
+      <ul>
+        <li><strong>History &amp; Motivation:</strong> Why C#, ASP.NET Core, and Blazor were created[cite: 2].</li>
+        <li><strong>Category &amp; Paradigms:</strong> Object-oriented, component-based, functional, and generic programming support[cite: 2].</li>
+        <li><strong>Typical Applications:</strong> Enterprise web apps, internal dashboards, data-driven portals, and full-stack .NET web systems[cite: 2].</li>
+        <li><strong>Implementation Method &amp; Environments:</strong> Compilation to IL / runtime execution / WebAssembly (as applicable) and available IDEs/SDKs[cite: 2].</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>TPL 6213 · C# Web (Blazor on ASP.NET Core)</span>
+    <span>Section B.1 Draft</span>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
