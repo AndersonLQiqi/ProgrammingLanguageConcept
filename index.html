@@ -3,120 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TPL 6213 M1 Proposal — C# Web (Blazor on ASP.NET Core)</title>
-  <link rel="stylesheet" href="css/styles.css" />
+  <title>TPL 6213 — C# Web (Blazor on ASP.NET Core)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css" />
 </head>
 <body>
-  <header>
-    <div class="nav-container">
-      <a class="brand" href="index.html">TPL 6213 · Blazor</a>
-      <nav aria-label="Main Navigation">
-        <a href="index.html">M1 Proposal</a>
-        <a href="background.html">B.1 Background &amp; Popularity</a>
-        <a href="sample-sources.html">Sample App Sources</a>
-        <a href="roadmap.html">Site Structure &amp; Plan</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <span class="badge">Milestone 1 (M1) Proposal · Week 3</span>
-      <h1>C# Web — Blazor (on ASP.NET Core)</h1>
-      <p>
-        Programming Language Concept (TPL 6213) proposal, initial popularity evidence, planned sample
-        application sources, and multi-page website structure[cite: 1, 2].
-      </p>
-    </section>
-
-    <section class="card">
-      <h2>1. Team / Member &amp; Stack</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Field</th>
-            <th>Details</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Member(s)</strong></td>
-            <td>1 Member (Solo) — Anderson (<code>AndersonLQiqi</code>)</td>
-          </tr>
-          <tr>
-            <td><strong>Selected Language &amp; Framework</strong></td>
-            <td>C# Web — Blazor (on ASP.NET Core)[cite: 1]</td>
-          </tr>
-          <tr>
-            <td><strong>Target Functionalities</strong></td>
-            <td>Free server hosting, database connection, reusable UI components, data binding, event handling, form validation, authentication, and error handling[cite: 1, 3]</td>
-          </tr>
-          <tr>
-            <td><strong>Source Control Repository</strong></td>
-            <td><a href="https://github.com/AndersonLQiqi/ProgrammingLanguageConcept" target="_blank" rel="noopener">github.com/AndersonLQiqi/ProgrammingLanguageConcept</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="card">
-      <h2>2. Topic Ownership (Solo Allocation)</h2>
-      <p>Because this submission is completed individually, all sections below are assigned to the single project member:</p>
-      <table>
-        <thead>
-          <tr>
-            <th>Section</th>
-            <th>Topic Scope</th>
-            <th>Owner</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>B.1</strong></td>
-            <td>History, paradigms, use cases, two-source popularity evidence, implementation model, and environments</td>
-            <td>Anderson (Solo)</td>
-          </tr>
-          <tr>
-            <td><strong>B.2</strong></td>
-            <td>Names &amp; Bindings, Expressions &amp; Assignment, Control Structures, Subprograms, evaluation criteria, pitfalls &amp; coverage map[cite: 2, 3]</td>
-            <td>Anderson (Solo)</td>
-          </tr>
-          <tr>
-            <td><strong>B.3</strong></td>
-            <td>Sample Blazor application, system functionality flowchart &amp; description, and output descriptions[cite: 3]</td>
-            <td>Anderson (Solo)</td>
-          </tr>
-          <tr>
-            <td><strong>B.4</strong></td>
-            <td>Live short training (max 15 mins + ~5 mins Q&amp;A), assessed activity, audience performance report &amp; video[cite: 2, 3]</td>
-            <td>Anderson (Solo)</td>
-          </tr>
-          <tr>
-            <td><strong>B.5 &amp; C</strong></td>
-            <td>Multi-page website, free server deployment URL, APA references, and academic integrity / AI declaration[cite: 3, 4]</td>
-            <td>Anderson (Solo)</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="card">
-      <h2>3. Multi-Page Website Structure</h2>
-      <p>To keep pages readable rather than placing everything on a single page, the website is divided into dedicated pages[cite: 2]:</p>
-      <ol>
-        <li><strong><code>index.html</code>:</strong> M1 proposal overview, solo member details, topic allocation, and site map[cite: 2].</li>
-        <li><strong><code>background.html</code>:</strong> Section B.1 background of C#, Blazor, and ASP.NET Core plus two independent popularity sources[cite: 2].</li>
-        <li><strong><code>sample-sources.html</code>:</strong> At least three planned Blazor sample application sources and planned system architecture[cite: 2, 3].</li>
-        <li><strong><code>roadmap.html</code>:</strong> Planned layout for Sections B.2–B.5, milestone schedule, and APA reference list[cite: 2, 3, 4].</li>
-      </ol>
-    </section>
-  </main>
-
-  <footer>
-    <span>TPL 6213 · C# Web (Blazor on ASP.NET Core)</span>
-    <span>M1 Proposal Skeleton</span>
-  </footer>
-
-  <script src="js/main.js"></script>
+  <div id="app">Loading report...</div>
+  <script>
+    window.$docsify = {
+      name: "TPL 6213 · C# Blazor",
+      repo: "AndersonLQiqi/ProgrammingLanguageConcept",
+      loadSidebar: true,
+      subMaxLevel: 2
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-csharp.min.js"></script>
 </body>
 </html>
