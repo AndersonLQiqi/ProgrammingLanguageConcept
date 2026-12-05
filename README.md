@@ -22,7 +22,7 @@ To keep the report clear and readable, content is organized across six dedicated
 
 | Field | Member 1 | Member 2 |
 | :--- | :--- | :--- |
-| **Student Name** | Low Zhen Qi | |
-| **GitHub Username** | `AndersonLQiqi` | |
-| **Faculty & University** | Faculty of Information Science and Technology (FIST), Multimedia University (MMU) | |
-| **Topic Ownership** | Background Research (B.1), Basic Elements Code Analysis (B.2), Blazor Sample Application & Free Hosting (B.3 & B.5), Live Class Training & Assessment (B.4), and Academic Declaration (C) | |
+| **Student Name** | Low Zhen Qi | member2 |
+| **GitHub Username** | `AndersonLQiqi` | 'Member2' |
+| **Faculty & University** | Faculty of Information Science and Technology (FIST), Multimedia University (MMU) |Faculty of Information Science and Technology (FIST), Multimedia University (MMU) |
+| **Topic Ownership** | Background Research (B.1), Basic Elements Code Analysis (B.2), Blazor Sample Application & Free Hosting (B.3 & B.5), Live Class Training & Assessment (B.4), and Academic Declaration (C) | Background Research (B.1), Basic Elements Code Analysis (B.2), Blazor Sample Application & Free Hosting (B.3 & B.5), Live Class Training & Assessment (B.4), and Academic Declaration (C) |
