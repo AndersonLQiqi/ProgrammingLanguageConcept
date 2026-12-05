@@ -17,10 +17,12 @@ To keep the report clear and readable, content is organized across six dedicated
 
 ## Team Introduction
 
-| Field | Details |
-| :--- | :--- |
-| **Student Name** | Low Zhen Qi (`AndersonLQiqi`) |
-| **Faculty & University** | Faculty of Information Science and Technology (FIST), Multimedia University (MMU)[cite: 10] |
-| **Group Structure** | Individual / Solo Member (1 Member) |
-| **Assigned Language & Framework** | C# Web — Blazor (on ASP.NET Core)[cite: 9] |
-| **Topic Ownership** | Full ownership of Background Research (B.1), Basic Elements Code Analysis (B.2), Blazor Sample Application & Free Hosting (B.3 & B.5), Live Class Training & Assessment (B.4), and Academic Declaration (C)[cite: 9]. |
+* **Group Structure:** 2 Members (1 Confirmed, 1 Upcoming)
+* **Assigned Language & Framework:** C# Web — Blazor (on ASP.NET Core)
+
+| Field | Member 1 | Member 2 |
+| :--- | :--- | :--- |
+| **Student Name** | Low Zhen Qi | |
+| **GitHub Username** | `AndersonLQiqi` | |
+| **Faculty & University** | Faculty of Information Science and Technology (FIST), Multimedia University (MMU) | |
+| **Topic Ownership** | Background Research (B.1), Basic Elements Code Analysis (B.2), Blazor Sample Application & Free Hosting (B.3 & B.5), Live Class Training & Assessment (B.4), and Academic Declaration (C) | |
