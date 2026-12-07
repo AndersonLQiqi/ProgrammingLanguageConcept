@@ -1,7 +1,7 @@
-# References & Academic Integrity (Section B.5 & C)
+# References & Academic Integrity
 
 ## Purpose
-This section documents all academic textbooks, formal language specifications, official framework documentation, empirical popularity surveys, and open-source software repositories referenced throughout the **TPL 6213 Programming Language Concept** research website. All entries follow the **American Psychological Association (APA, 7th Edition)** citation style required by Multimedia University to ensure academic transparency and proper attribution of external concepts and source code.
+This section documents all academic textbooks, formal language specifications, official framework documentation, empirical popularity surveys, and open-source software repositories referenced throughout this **TPL 6213 Programming Language Concept** research website. All entries follow the APA citation style to ensure academic transparency and proper attribution of external concepts and source code.
 
 ---
 
@@ -35,4 +35,4 @@ TIOBE Software BV. (2026, November). *TIOBE index for November 2026*. https://ww
 | :--- | :--- | :--- |
 | **Sample Application Candidates** | Microsoft `dotnet/blazor-samples` (`BlazorWebAppMovies`), `thbst16/dotnet-blazor-crud`, and `kavun/blazor-wasm-crud` | Open-source repositories (MIT License for official Microsoft samples) used for evaluating and demonstrating Blazor CRUD, data binding, validation, and authentication features. |
 | **Website Documentation Engine** | Docsify (`docsify@4`) & PrismJS (`prism-csharp`) | MIT-licensed static Markdown rendering framework hosted via GitHub Pages. |
-| **AI Assistance Disclosure** | Google Gemini | Declared in accordance with Section C guidelines; used to assist with literature summarization, APA formatting verification, and Docsify Markdown structuring. All technical content and code analyses are verified by the project member(s). |
+| **AI Assistance Disclosure** | Gemini | used to assist with literature summarization and Docsify Markdown structuring. All technical content and code analyses are verified by the project member(s). |
