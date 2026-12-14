@@ -53,4 +53,6 @@ TIOBE Software BV. (2026, November). *TIOBE index for November 2026*. https://ww
 | **Chosen Sample Application** | Microsoft `dotnet/blazor-samples` (`BlazorWebAppMovies`) | Open-source sample application (MIT License) executed locally on PC for Milestone 2 and analyzed for C# language elements in Section B.2. |
 | **Initial M1 Candidate Repositories** | `thbst16/dotnet-blazor-crud` and `kavun/blazor-wasm-crud` | Open-source GitHub repositories evaluated during Milestone 1 candidate comparison. |
 | **Website Documentation Engine** | Docsify (`docsify@4`) & PrismJS (`prism-csharp`) | MIT-licensed static Markdown rendering framework hosted via GitHub Pages. |
-| **AI Assistance Disclosure** | Google Gemini | Used to assist with literature summarization, APA citation formatting, and Docsify Markdown structuring. All technical content, local execution tests, and code analyses are verified by the project members. |
+| **AI Assistance Disclosure** | Google Gemini | Used to assist with literature summarization, APA citation formatting, and Docsify Markdown structuring. All technical content, local execution tests, and code analyses are verified by the project members. |git add background.md sample-application.md references.md
+git commit -m "Elaborate background, update M2 sample app flowchart, and add weekly reference log"
+git push -u origin anderson-m1-adjustments
