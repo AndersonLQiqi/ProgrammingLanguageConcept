@@ -1,58 +1,73 @@
-# Background of C# and Blazor (Section B.1)
+# Background of C# and Blazor
 
-## 1. History and Motivation (Why It Was Invented)
-* **C# (2000):** Created at Microsoft by a design team led by **Anders Hejlsberg** and standardized under **ECMA-334** and **ISO/IEC 23270**. C# was invented to combine the rapid application development and productivity of Visual Basic with the expressive syntax and power of C++, while eliminating manual memory management errors through automatic garbage collection, strong static type checking, and unified execution on the **.NET Common Language Runtime (CLR)**.
-* **ASP.NET Core (2016) & Blazor (2018 / GA 2020):** ASP.NET Core was introduced as an open-source, cross-platform, high-performance redesign of the legacy Windows-only ASP.NET framework. Built on top of ASP.NET Core (and continuously updated through modern releases up to **.NET 11**), **Blazor** (*Browser + Razor*) was created by **Steve Sanderson** at Microsoft to enable developers to build interactive client-side and server-side web UIs directly in **C#**.
+## 1. History and Purpose
 
-Traditionally, full-stack web engineering forced development teams to split applications across two distinct ecosystems: C# or Java on the server for business logic and database access, and JavaScript or TypeScript in the browser for interactive user interfaces. This separation required duplicating data validation rules, serialization models, and developer skill sets across client and server boundaries. Blazor was specifically engineered to resolve this architectural fragmentation by allowing developers to share C# data models, validation attributes, and Razor UI components seamlessly between the server and the browser, reducing context switching and improving long-term maintainability for enterprise web systems.
+C# was designed at Microsoft in the late 1990s under **Anders Hejlsberg** and officially introduced in **2000** (standardized under **ECMA-334** and **ISO/IEC 23270**). It was created to combine the productivity of Visual Basic with the power of C++, replacing manual memory management with garbage collection, strong static typing, and the **.NET Common Language Runtime (CLR)**.
+
+**Blazor** (*Browser + Razor*) was introduced by **Steve Sanderson** at Microsoft in **2018** on top of **ASP.NET Core**, with Blazor WebAssembly reaching general availability in **2020**. Traditionally, web apps required C# or Java on the server and JavaScript or TypeScript in the browser, duplicating models and validation logic. Blazor removes that split by letting developers build interactive web UIs directly in C# and Razor components.
+
+<p class="section-author">- Low Zhen Qi</p>
 
 ## 2. Language Category and Programming Styles
-Referring to the language classifications in Lecture 1, C# is a **multi-paradigm** programming language supporting several complementary programming styles:
-* **Imperative / Procedural and Object-Oriented (Primary):** C# models computation around variables, mutable state, assignment statements, and structured loops, organized through classes, interfaces, inheritance, encapsulation, and polymorphism.
-* **Functional Programming Support:** Modern C# supports declarative functional constructs, including first-class functions, lambda expressions, Language Integrated Query (LINQ), pattern matching, and immutable `record` types.
-* **Generic and Asynchronous Event-Driven:** C# provides compile-time generics (e.g., `List<T>`, `RenderFragment<T>`) alongside built-in asynchronous programming (`async`/`await`) and UI event callbacks (`@onclick`) for responsive web interfaces.
-* **Markup / Programming Hybrid (Razor Syntax):** Blazor `.razor` components embed C# expressions and `@code` blocks directly inside HTML markup, matching the markup/programming hybrid category in Lecture 1.
 
-## 3. Primary Application Domains and Real-World Samples
-Lecture 1 highlights C# as a primary language in the **Business** domain—where precise decimal arithmetic, reporting, and reliable data handling are essential—as well as **Web Software**:
-* **Enterprise and Full-Stack Web Applications (Blazor & ASP.NET Core):** Internal business dashboards, customer portals, and data-driven SaaS platforms (e.g., **Microsoft Learn**, **Stack Overflow** backend infrastructure, and open-source Blazor component suites such as **MudBlazor** and **Radzen**).
-* **Cloud-Native Microservices and REST APIs:** High-throughput backend services deployed across Microsoft Azure, AWS, and Docker containers.
-* **Cross-Platform Desktop and Mobile Applications:** Enterprise Windows tools built with WPF/WinForms and cross-platform native/hybrid applications built with **.NET MAUI** (which supports hosting Blazor UI components).
-* **Game Development:** Industry-standard game scripting via the **Unity** engine (used in titles such as *Hollow Knight*, *Cuphead*, and *Genshin Impact*).
+C# with Blazor is a **multi-paradigm** language supporting several programming styles:
 
-## 4. Current Popularity Evidence (Two Independent Sources)
+* **Imperative & Object-Oriented:** Variables, assignments, loops, classes, interfaces, inheritance, encapsulation, and polymorphism.
+* **Functional:** Lambda expressions, delegates, LINQ queries (`.Where()`, `.Select()`), pattern matching, and immutable `record` types.
+* **Markup / Programming Hybrid:** Razor `.razor` components embed C# logic and `@code` blocks directly inside HTML markup.
+* **Generic & Event-Driven Asynchronous:** Compile-time generics (`List<T>`), `async`/`await`, and UI event callbacks (`@onclick`).
 
-| Independent Source | Metric & Actual Figure | Scope Measured | Key Limitation / Bias |
+<p class="section-author">- Low Zhen Qi</p>
+
+## 3. Application Domains and Samples
+
+| Domain | Typical Use | Samples |
+| :--- | :--- | :--- |
+| **Business Software** | Enterprise reporting, `decimal` financial logic, and internal data systems | ERP/CRM portals, accounting dashboards |
+| **Web Applications** | Full-stack interactive UIs, portals, and REST APIs | Microsoft Learn, Stack Overflow backend, MudBlazor, Radzen |
+| **Desktop & Mobile** | Native and hybrid cross-platform client apps | WPF, WinForms, .NET MAUI |
+| **Game Development** | Gameplay scripting with the Unity engine | *Hollow Knight*, *Cuphead*, *Genshin Impact* |
+
+<p class="section-author">- Low Zhen Qi</p>
+
+## 4. Current Popularity Evidence
+
+To evaluate whether C# and the ASP.NET Core / Blazor ecosystem remain widely adopted, two independent evidence types are compared: a search-based **language index** and a **developer survey**.
+
+| Independent Source | Reported Figure | Data Collection Method | Key Limitation / Bias |
 | :--- | :--- | :--- | :--- |
-| **TIOBE Programming Community Index (November 2026)** | **Rank #5 globally** with a **3.39%** rating (also awarded **TIOBE Programming Language of the Year 2025**) | Global search engine query volume for `"C# programming"` across major search engines | Measures public search mindshare rather than active production code volume; aggregates all C# domains rather than isolating Blazor |
-| **Stack Overflow Annual Developer Survey (2026)** | **27.1%** active usage for **C#** (Top 8 language); **17.3%** active usage for **ASP.NET Core** (Top 8 web framework) across **30,000+** respondents | Self-reported active development usage among software developers worldwide | Voluntary online community sampling skews toward open-source/web respondents and under-represents closed enterprise teams |
+| **TIOBE Programming Community Index** *(Dec 2026)* | **#5 globally** (**2.99%** rating); *Language of the Year 2025* | Infers skilled engineers, courses, and third-party vendors worldwide from web search engine counts | Measures public search mindshare rather than production code volume; combines all C# domains rather than isolating Blazor |
+| **Stack Overflow Developer Survey** *(2026)* | **C#: 27.1%** (#8 language); **ASP.NET Core: 19.9%** (#4 web tech); **Blazor: 7%** *(30,903 valid responses)* | Voluntary annual online questionnaire completed by developers across 169 countries | Self-selection bias toward online/open-source respondents; under-represents closed corporate `.NET` teams; optional questions have smaller sample sizes (`n`) |
 
-### Source 1: TIOBE Programming Community Index (Language Index)
-* **Findings:** In the **November 2026 TIOBE Index**, C# ranks **#5 globally** with a **3.39%** rating—remaining in the Top 5 alongside Python, C, Java, and C++—and was named the **TIOBE Programming Language of the Year for 2025**.
-* **Data Collection Method:** TIOBE calculates monthly ratings by aggregating search engine query counts across major global search engines (including Google, Bing, Wikipedia, and YouTube) for phrases containing `"<language> programming"`.
-* **Potential Bias:** The index measures **search engine traffic and public mindshare** rather than active production code volume or developer headcount. It can fluctuate due to search engine ranking changes and measures C# broadly across all domains (web, enterprise, and gaming) rather than isolating Blazor specifically.
+### Visual Evidence (Graphs & Charts)
 
-### Source 2: Stack Overflow Annual Developer Survey (Developer Survey)
-* **Findings:** In the **2026 Stack Overflow Developer Survey** (over 30,000 developer respondents), **C# is actively used by 27.1% of developers** (placing in the Top 8 languages globally), while **ASP.NET Core is used by 17.3%** of respondents (placing among the Top 8 web frameworks/technologies).
-* **Data Collection Method:** Data is collected annually via a global, voluntary online questionnaire completed by software developers worldwide.
-* **Potential Bias:** The survey carries **self-selection and community bias**, as respondents are voluntary Stack Overflow users. This tends to over-represent English-speaking web and open-source developers while under-representing closed corporate enterprise teams where .NET and C# adoption is traditionally even higher.
+![TIOBE Index Trend for C#](images/LineChart.png)
+*Figure 1: TIOBE Index historical rating trend (2002–2026) with C# highlighted (source: tiobe.com).*
 
-### Popularity Analysis and Conclusion
-Evaluating both datasets side by side provides a balanced view of C# and Blazor's standing in modern software engineering. While TIOBE's **3.39% rating and #5 global rank** confirm sustained industry visibility and momentum following its 2025 Language of the Year recognition, search-query metrics alone cannot verify hands-on engineering adoption. The Stack Overflow Developer Survey fills that gap by demonstrating that **more than one in four surveyed developers (27.1%) actively build software with C#**, and **17.3% use ASP.NET Core** in web production—a notably strong figure given that Stack Overflow's respondent base leans toward open-source stacks rather than proprietary corporate .NET environments. Together, these independent sources confirm that C# with Blazor is a mature, actively maintained, and commercially viable web framework.
+![TIOBE December 2026 Top 10 Rankings](images/RankingList.png)
+*Figure 2: TIOBE Index December 2026 ranking showing C# at #5 with a 2.99% rating, -4.27% YoY (source: tiobe.com).*
 
-## 5. Implementation Method (Lecture 1)
-Referring to the implementation strategies in Lecture 1, C# uses a **Hybrid Implementation combined with Just-in-Time (JIT) Compilation** rather than pure interpretation:
-* **Step 1 — Compilation to Intermediate Code:** The C# compiler (`csc` / Roslyn) performs lexical, syntax, and semantic analysis to translate C# source code into a platform-independent bytecode called **Common Intermediate Language (CIL)**, stored inside `.dll` assemblies.
-* **Step 2 — Virtual Machine & JIT Compilation:** At runtime, the **.NET Common Language Runtime (CLR)** acts as a virtual machine. Its **Just-in-Time (JIT) compiler** compiles each CIL method into native machine code the first time it is called and caches that native code for subsequent calls, balancing portability with fast execution.
-* **Blazor Execution Models:**
-  * *Blazor Server / Interactive Server:* Executes compiled CIL on the server's .NET CLR via JIT compilation and updates the browser DOM over a real-time SignalR connection.
-  * *Blazor WebAssembly (WASM):* Runs compiled .NET assemblies directly inside the client browser on a WebAssembly-based .NET runtime, supporting both IL interpretation and Ahead-of-Time (AOT) compilation to WebAssembly.
+![Stack Overflow 2026 Language Usage Trend](images/stackLineChart.png)
+*Figure 3: Stack Overflow Developer Survey (2017–2026) top 8 languages across 14,099 respondents, ODbL 1.0 (source: survey.stackoverflow.co/2026).*
 
-From a language design standpoint, this two-stage hybrid architecture directly addresses the execution trade-offs highlighted in Lecture 1. Pure compilation produces fast native binaries but sacrifices cross-platform portability, whereas pure interpretation offers portability at the cost of significantly slower runtime execution. By compiling C# source code once into platform-neutral CIL bytecode and delegating native machine-code generation to the CLR’s JIT compiler (or WebAssembly AOT compiler in Blazor), C# preserves cross-platform portability across Windows, Linux, macOS, and web browsers while achieving near-native runtime performance.
+![Stack Overflow 2026 Programming Languages Ranking](images/stackRankingList.png)
+*Figure 4: Stack Overflow Developer Survey 2026 most-used languages ranking showing C# at #8 with 27% (27.1%, 3,826 of 14,099 respondents), ODbL 1.0 (source: survey.stackoverflow.co/2026).*
 
-## 6. Available Programming Environments (Lecture 1)
-As outlined in Lecture 1, C# and Blazor applications are developed using full-featured Integrated Development Environments (IDEs) and command-line toolchains:
-* **Microsoft Visual Studio (Visual Studio .NET):** Highlighted in Lecture 1 as a comprehensive IDE for .NET web and desktop applications, featuring Razor component editing, integrated debugging, SQL database explorers, and direct cloud publishing.
-* **Visual Studio Code (VS Code):** A lightweight, cross-platform editor (Windows, macOS, and Linux) noted in Lecture 1, extended with the official **C# Dev Kit** and Razor tooling for Blazor development.
-* **JetBrains Rider:** A cross-platform commercial .NET IDE providing static code analysis, automated refactoring, and integrated database tools.
-* **.NET Command-Line Interface (`dotnet` CLI):** A cross-platform terminal toolchain (`dotnet new blazor`, `dotnet watch`, `dotnet build`, `dotnet publish`) for lightweight workflows and automated CI/CD deployment.
+### Source Analysis & Conclusion
+- **TIOBE Index Analysis:** A Top-5 global ranking (**2.99%** in Dec 2026—its first dip below 3% since February 2019, down from **3.39%** in Nov 2026 and **7.26%** in Dec 2025) alongside **2025 Language of the Year** shows sustained visibility across web, enterprise, and game development. However, because search volume fluctuates and aggregates Unity, desktop, and backend traffic, it cannot isolate Blazor adoption alone.
+- **Stack Overflow Survey Analysis:** Over one in four respondents (**27.1%**, `n = 14,099`) actively use C#, **19.9%** (`n = 10,281`) use ASP.NET Core, and **6.7%** (`n = 10,281`) use Blazor. Retention sentiment offsets TIOBE's dip: **50.0%** of C# users, **58.0%** of ASP.NET Core users, and **47.4%** of Blazor users want to keep using them (*Admired*). Because voluntary online surveys skew away from private corporate `.NET` teams, these figures represent solid real-world adoption.
+- **Conclusion:** Despite different methodologies and biases, both independent sources confirm that **C# and the ASP.NET Core / Blazor ecosystem remain mature, actively maintained, and commercially viable**, making Blazor a reliable choice for modern web development.commercially viable**, making Blazor a reliable choice for modern web development.
+
+<p class="section-author">- Low Zhen Qi</p>
+
+## 5. Implementation Method and Development Tools
+
+C# uses a **hybrid implementation with Just-in-Time (JIT) compilation**. The Roslyn C# compiler (`csc`) translates source code into platform-neutral **Intermediate Language (IL)** bytecode, which the **.NET Common Language Runtime (CLR)** compiles into native machine code on first call and caches for reuse. Depending on deployment, **Ahead-of-Time (AOT)** compilation is also supported. Blazor offers server-side interactivity (via SignalR) and client-side **WebAssembly** execution. Unlike C, C# does not use macro preprocessors such as `#include` or `#define`.
+
+* **Visual Studio:** Full-featured Windows IDE for `.NET` web, desktop, debugging, and database tooling.
+* **Visual Studio Code:** Lightweight, cross-platform code editor used to write and manage C# and Blazor projects.
+* **C# Dev Kit:** Visual Studio Code extension providing project management, debugging, and code assistance.
+* **.NET SDK:** Provides the CLI toolchain (`dotnet`) to create, build, and run apps (this project uses **.NET 10 SDK** and **.NET 11 SDK**).
+* **JetBrains Rider:** Commercial cross-platform `.NET` IDE with code analysis and refactoring tools.
+
+<p class="section-author">- Low Zhen Qi</p>
