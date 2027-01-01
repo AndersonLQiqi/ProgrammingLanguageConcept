@@ -6,14 +6,14 @@
   <title>TPL 6213 — C# Web (Blazor on ASP.NET Core)</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css" />
   <style>
-    /* Default author credits for all pages */
+    /* Default author credits */
     .markdown-section p.section-author {
       text-align: right;
       font-style: italic;
       color: #64748b;
       font-size: 0.9rem;
-      margin-top: -0.6rem;
-      margin-bottom: 1.5rem;
+      margin-top: -0.4rem;
+      margin-bottom: 1.25rem;
     }
 
     /* Centered card layout — applied ONLY to README.md */
@@ -63,8 +63,177 @@
 
     body.is-home .markdown-section p.section-author {
       text-align: center;
+      border-top: none;
+      padding-top: 0;
       margin-top: 0.5rem;
       margin-bottom: 0.25rem;
+    }
+
+    /* Card-based report layout — applied to Background & other sub-pages */
+    body:not(.is-home),
+    body:not(.is-home) .content {
+      background-color: #f4f8fc;
+    }
+
+    body:not(.is-home) .sidebar {
+      background-color: #ffffff;
+      border-right: 1px solid #dbe4ee;
+    }
+
+    body:not(.is-home) .markdown-section {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1.75rem 2.25rem 3.5rem;
+    }
+
+    body:not(.is-home) .markdown-section h1 {
+      margin: 0.25rem 0 1.25rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 2px solid #cbd5e1;
+      color: #0f172a;
+    }
+
+    .report-card {
+      background-color: #ffffff;
+      border: 1px solid #d8e1eb;
+      border-radius: 10px;
+      padding: 1.75rem 2rem;
+      margin: 1.5rem 0;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .report-card > h2 {
+      margin-top: 0;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #e2e8f0;
+      color: #0f172a;
+      scroll-margin-top: 1.5rem;
+    }
+
+    .report-card h3 {
+      margin: 1.6rem 0 0.75rem;
+      padding-left: 0.75rem;
+      border-left: 3px solid #42b983;
+      color: #1e293b;
+      font-size: 1.06rem;
+    }
+
+    .report-card p,
+    .report-card li {
+      color: #334155;
+      line-height: 1.68;
+    }
+
+    .report-card ul {
+      padding-left: 1.35rem;
+      margin: 0.65rem 0 1rem;
+    }
+
+    .report-card table {
+      display: table;
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.25rem;
+      font-size: 0.93rem;
+    }
+
+    .report-card th,
+    .report-card td {
+      border: 1px solid #dbe4ee;
+      padding: 0.7rem 0.9rem;
+      vertical-align: top;
+    }
+
+    .report-card th {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .report-card tbody tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+
+    /* Visual evidence trays */
+    .evidence-group {
+      background-color: #f8fafc;
+      border: 1px solid #dbe4ee;
+      border-radius: 8px;
+      padding: 1.15rem 1.25rem 1.25rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .evidence-title {
+      font-weight: 600;
+      color: #0f172a;
+      font-size: 0.95rem;
+      padding-bottom: 0.55rem;
+      margin: 0 0 1rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .evidence-group figure {
+      margin: 0 0 1.25rem;
+      padding: 0.55rem;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+
+    .evidence-group figure:last-child {
+      margin-bottom: 0;
+    }
+
+    .evidence-group img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+
+    .evidence-group figcaption {
+      font-size: 0.87rem;
+      color: #64748b;
+      text-align: center;
+      margin-top: 0.5rem;
+      line-height: 1.45;
+    }
+
+    /* Highlighted conclusion / analysis callout */
+    .analysis-box {
+      background-color: #f8fafc;
+      border: 1px solid #dbe4ee;
+      border-left: 4px solid #42b983;
+      border-radius: 8px;
+      padding: 1.1rem 1.4rem;
+      margin: 1.5rem 0 0.75rem;
+    }
+
+    .analysis-box h3 {
+      margin: 0 0 0.75rem;
+      padding-left: 0;
+      border-left: none;
+      color: #0f172a;
+    }
+
+    .analysis-box ul {
+      margin: 0;
+    }
+
+    .analysis-box li {
+      margin-bottom: 0.5rem;
+    }
+
+    .analysis-box li:last-child {
+      margin-bottom: 0;
+    }
+
+    .report-card p.section-author {
+      border-top: 1px dashed #e2e8f0;
+      padding-top: 0.65rem;
+      margin-top: 1.4rem;
+      margin-bottom: 0;
     }
 
     @media (max-width: 768px) {
@@ -73,9 +242,23 @@
         padding: 1.25rem 1rem;
       }
 
-      body.is-home .markdown-section table {
+      body.is-home .markdown-section table,
+      .report-card table {
         display: block;
         overflow-x: auto;
+      }
+
+      body:not(.is-home) .markdown-section {
+        padding: 1.15rem 0.9rem 2.5rem;
+      }
+
+      .report-card {
+        padding: 1.25rem 1.1rem;
+        margin: 1rem 0;
+      }
+
+      .evidence-group {
+        padding: 0.85rem;
       }
     }
   </style>
@@ -95,12 +278,33 @@
             var file = vm.route.file || "";
             var isHome = path === "/" || path === "" || /(^|\/)README(\.md)?$/i.test(file);
             document.body.classList.toggle("is-home", isHome);
+
+            if (isHome) return;
+
+            var container = document.querySelector(".markdown-section");
+            if (!container || container.querySelector(".report-card")) return;
+
+            var nodes = Array.prototype.slice.call(container.childNodes);
+            var currentCard = null;
+
+            nodes.forEach(function (node) {
+              var isH2 = node.nodeType === 1 && node.tagName === "H2";
+              if (isH2) {
+                currentCard = document.createElement("section");
+                currentCard.className = "report-card";
+                container.insertBefore(currentCard, node);
+                currentCard.appendChild(node);
+              } else if (currentCard) {
+                currentCard.appendChild(node);
+              }
+            });
           });
         }
       ]
     };
   </script>
   <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/zoom-image.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-csharp.min.js"></script>
 </body>
 </html>

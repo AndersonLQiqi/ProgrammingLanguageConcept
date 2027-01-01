@@ -38,6 +38,6 @@ This research website evaluates core programming language concepts in **C#** thr
 | **3. Element** | Section B.2 | Source-code analysis of bindings, expressions, control structures, and subprograms. |
 | **4. Sample Application** | Section B.3 | Chosen sample app, system flowchart, feature outputs, and live hosting link. |
 | **5. Training** | Section B.4 | 15-min presentation plan, 5-min Q&A, assessed activity, feedback, and recording. |
-| **6. References** | Section B.5 & C | APA 7th bibliography, weekly update log, licenses, and AI-use declaration. |
+| **6. References** | Section B.5 | APA 7th bibliography, weekly update log, licenses, and AI-use declaration. |
 
 <p class="section-author">- Low Zhen Qi</p>

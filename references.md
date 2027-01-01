@@ -1,8 +1,3 @@
----
-
-### 3. Copy-Paste into `references.md`
-
-```markdown
 # References & Academic Integrity (Section B.5 & C)
 
 ## Purpose

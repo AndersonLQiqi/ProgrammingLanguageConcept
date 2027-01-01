@@ -37,26 +37,42 @@ To evaluate whether C# and the ASP.NET Core / Blazor ecosystem remain widely ado
 | Independent Source | Reported Figure | Data Collection Method | Key Limitation / Bias |
 | :--- | :--- | :--- | :--- |
 | **TIOBE Programming Community Index** *(Dec 2026)* | **#5 globally** (**2.99%** rating); *Language of the Year 2025* | Infers skilled engineers, courses, and third-party vendors worldwide from web search engine counts | Measures public search mindshare rather than production code volume; combines all C# domains rather than isolating Blazor |
-| **Stack Overflow Developer Survey** *(2026)* | **C#: 27.1%** (#8 language); **ASP.NET Core: 19.9%** (#4 web tech); **Blazor: 7%** *(30,903 valid responses)* | Voluntary annual online questionnaire completed by developers across 169 countries | Self-selection bias toward online/open-source respondents; under-represents closed corporate `.NET` teams; optional questions have smaller sample sizes (`n`) |
+| **Stack Overflow Developer Survey** *(2026)* | **C#: 27.1%** (#8 language); **ASP.NET Core: 19.9%** (#4 web tech); **Blazor: 6.7%** *(shown as 7%; 30,903 valid responses)* | Voluntary annual online questionnaire completed by developers across 169 countries | Self-selection bias toward online/open-source respondents; under-represents closed corporate `.NET` teams; optional questions have smaller sample sizes (`n`) |
 
-### Visual Evidence (Graphs & Charts)
+### Visual Evidence (Full-Width, Grouped by Source)
 
-![TIOBE Index Trend for C#](images/LineChart.png)
-*Figure 1: TIOBE Index historical rating trend (2002–2026) with C# highlighted (source: tiobe.com).*
+<div class="evidence-group">
+  <p class="evidence-title">TIOBE Programming Community Index (Dec 2026)</p>
+  <figure>
+    <img src="images/LineChart.png" alt="TIOBE Index Trend for C#" />
+    <figcaption><em>Figure 1: TIOBE historical trend (2002–2026) with C# highlighted at 2.99% on Dec 2, 2026 (tiobe.com).</em></figcaption>
+  </figure>
+  <figure>
+    <img src="images/RankingList.png" alt="TIOBE December 2026 Top 10 Rankings" />
+    <figcaption><em>Figure 2: TIOBE Dec 2026 Top 10 ranking — C# #5 at 2.99%, −4.27% YoY (tiobe.com).</em></figcaption>
+  </figure>
+</div>
 
-![TIOBE December 2026 Top 10 Rankings](images/RankingList.png)
-*Figure 2: TIOBE Index December 2026 ranking showing C# at #5 with a 2.99% rating, -4.27% YoY (source: tiobe.com).*
+<div class="evidence-group">
+  <p class="evidence-title">Stack Overflow Developer Survey (2026)</p>
+  <figure>
+    <img src="images/stackLineChart.png" alt="Stack Overflow 2026 Language Usage Trend" />
+    <figcaption><em>Figure 3: Multi-year usage trend (2017–2026) comparing C# (27%) against Python, Java, C, and PHP, n = 14,099, ODbL 1.0 (survey.stackoverflow.co/2026).</em></figcaption>
+  </figure>
+  <figure>
+    <img src="images/stackRankingList.png" alt="Stack Overflow 2026 Programming Languages Ranking" />
+    <figcaption><em>Figure 4: 2026 most-used languages (Top 11 shown) — C# #8 at 27.1% (shown as 27%, n = 14,099), ODbL 1.0 (survey.stackoverflow.co/2026).</em></figcaption>
+  </figure>
+</div>
 
-![Stack Overflow 2026 Language Usage Trend](images/stackLineChart.png)
-*Figure 3: Stack Overflow Developer Survey (2017–2026) top 8 languages across 14,099 respondents, ODbL 1.0 (source: survey.stackoverflow.co/2026).*
-
-![Stack Overflow 2026 Programming Languages Ranking](images/stackRankingList.png)
-*Figure 4: Stack Overflow Developer Survey 2026 most-used languages ranking showing C# at #8 with 27% (27.1%, 3,826 of 14,099 respondents), ODbL 1.0 (source: survey.stackoverflow.co/2026).*
-
-### Source Analysis & Conclusion
-- **TIOBE Index Analysis:** A Top-5 global ranking (**2.99%** in Dec 2026—its first dip below 3% since February 2019, down from **3.39%** in Nov 2026 and **7.26%** in Dec 2025) alongside **2025 Language of the Year** shows sustained visibility across web, enterprise, and game development. However, because search volume fluctuates and aggregates Unity, desktop, and backend traffic, it cannot isolate Blazor adoption alone.
-- **Stack Overflow Survey Analysis:** Over one in four respondents (**27.1%**, `n = 14,099`) actively use C#, **19.9%** (`n = 10,281`) use ASP.NET Core, and **6.7%** (`n = 10,281`) use Blazor. Retention sentiment offsets TIOBE's dip: **50.0%** of C# users, **58.0%** of ASP.NET Core users, and **47.4%** of Blazor users want to keep using them (*Admired*). Because voluntary online surveys skew away from private corporate `.NET` teams, these figures represent solid real-world adoption.
-- **Conclusion:** Despite different methodologies and biases, both independent sources confirm that **C# and the ASP.NET Core / Blazor ecosystem remain mature, actively maintained, and commercially viable**, making Blazor a reliable choice for modern web development.commercially viable**, making Blazor a reliable choice for modern web development.
+<div class="analysis-box">
+  <h3>Source Analysis &amp; Conclusion</h3>
+  <ul>
+    <li><strong>TIOBE Index Analysis:</strong> A Top-5 global ranking (<strong>2.99%</strong> in Dec 2026—its first dip below 3% since February 2019, down from <strong>3.39%</strong> in Nov 2026 and <strong>7.26%</strong> in Dec 2025) alongside <strong>2025 Language of the Year</strong> shows sustained visibility across web, enterprise, and game development. However, because search volume fluctuates and aggregates Unity, desktop, and backend traffic, it cannot isolate Blazor adoption alone.</li>
+    <li><strong>Stack Overflow Survey Analysis:</strong> Over one in four respondents (<strong>27.1%</strong>, <code>n = 14,099</code>) actively use C#, <strong>19.9%</strong> (<code>n = 10,281</code>) use ASP.NET Core, and <strong>6.7%</strong> (<code>n = 10,281</code>) use Blazor. Retention sentiment offsets TIOBE's dip: <strong>50.0%</strong> of C# users, <strong>58.0%</strong> of ASP.NET Core users, and <strong>47.4%</strong> of Blazor users want to keep using them (<em>Admired</em>). Because voluntary online surveys skew away from private corporate <code>.NET</code> teams, these figures represent solid real-world adoption.</li>
+    <li><strong>Conclusion:</strong> Despite different methodologies and biases, both independent sources confirm that <strong>C# and the ASP.NET Core / Blazor ecosystem remain mature, actively maintained, and commercially viable</strong>, making Blazor a reliable choice for modern web development.</li>
+  </ul>
+</div>
 
 <p class="section-author">- Low Zhen Qi</p>
 
