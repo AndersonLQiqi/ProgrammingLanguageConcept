@@ -229,19 +229,121 @@
       margin-bottom: 0;
     }
 
-    /* Warning / pitfall callout for element.md */
+/* Warning / pitfall callout for element.md */
     .pitfall-box {
       background-color: #fffbeb;
       border: 1px solid #fde68a;
       border-left: 4px solid #d97706;
       border-radius: 8px;
-      padding: 0.95rem 1.25rem;
-      margin: 0.65rem 0 1.35rem;
+      padding: 0.9rem 1.2rem;
+      margin: 0.6rem 0 1.25rem;
     }
 
     .pitfall-box p {
       margin: 0;
       color: #78350f;
+    }
+
+    /* Inline memory & stack diagrams */
+    .mem-diagram {
+      background-color: #f8fafc;
+      border: 1px solid #dbe4ee;
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin: 0.85rem 0 1.25rem;
+      overflow-x: auto;
+    }
+
+    .mem-step {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .mem-step:last-of-type {
+      border-bottom: none;
+    }
+
+    .mem-code {
+      min-width: 195px;
+      font-family: monospace;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .mem-cell {
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+      border-radius: 5px;
+      padding: 0.28rem 0.65rem;
+      font-size: 0.82rem;
+      text-align: center;
+      min-width: 108px;
+    }
+
+    .mem-cell span {
+      display: block;
+      font-family: monospace;
+      font-size: 0.72rem;
+      color: #64748b;
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(92px, 1fr));
+      gap: 0.5rem;
+      align-items: end;
+      min-width: 580px;
+    }
+
+    .stack-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .stack-col {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 3px;
+      border-bottom: 2px solid #475569;
+      padding-bottom: 4px;
+      min-height: 112px;
+    }
+
+    .stack-frame {
+      background: #ffffff;
+      border: 1px solid #64748b;
+      border-radius: 4px;
+      padding: 0.2rem 0.35rem;
+      font-family: monospace;
+      font-size: 0.74rem;
+      text-align: center;
+      color: #0f172a;
+    }
+
+    .stack-frame.top {
+      background: #ecfdf5;
+      border-color: #42b983;
+    }
+
+    .stack-label {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 0.4rem;
+    }
+
+    .mem-caption {
+      font-size: 0.84rem;
+      color: #64748b;
+      text-align: center;
+      margin: 0.65rem 0 0;
     }
 
     .report-card p.section-author {
