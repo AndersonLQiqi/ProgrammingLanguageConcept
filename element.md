@@ -26,62 +26,82 @@ Rules for naming identifiers in C#:
 | `f_name` | `f name` | Contains whitespace |
 | `_count` | `class` | Reserved word |
 
-**Reserved vs. Contextual Keywords:** C# defines **77 reserved keywords** (such as `class`, `int`, and `for`) that cannot be used as identifiers unless prefixed with `@` (e.g., `@class`). It also defines **contextual keywords** (such as `from`, `where`, `get`, `field`, and `extension`) that have special meaning only in specific syntactic positions and remain valid identifiers elsewhere.
+Examples of reserved words in C# are:
 
-**Naming Conventions (Non-enforced Style):** Microsoft Learn recommends `PascalCase` for types, namespaces, and public members, `camelCase` for local variables and parameters, and a leading underscore (`_`) for private/internal non-constant instance fields. Avoid double underscores (`__`), which are reserved for compiler-generated identifiers.
+<table style="width: 100%; border-collapse: collapse; margin: 12px 0 6px 0; border: 1px solid #d0d7de;">
+  <tr>
+    <td style="width: 25%; padding: 10px 14px; border-right: 1px solid #d0d7de; vertical-align: top; line-height: 1.9;"><code>class</code><br><code>struct</code><br><code>const</code><br><code>void</code></td>
+    <td style="width: 25%; padding: 10px 14px; border-right: 1px solid #d0d7de; vertical-align: top; line-height: 1.9;"><code>bool</code><br><code>int</code><br><code>double</code><br><code>string</code></td>
+    <td style="width: 25%; padding: 10px 14px; border-right: 1px solid #d0d7de; vertical-align: top; line-height: 1.9;"><code>if</code><br><code>else</code><br><code>for</code><br><code>while</code></td>
+    <td style="width: 25%; padding: 10px 14px; vertical-align: top; line-height: 1.9;"><code>true</code><br><code>false</code><br><code>null</code><br><code>return</code></td>
+  </tr>
+</table>
+<p style="text-align: center; font-size: 0.85em; opacity: 0.75; margin-top: 4px;">Source: Microsoft Learn — C# Keywords</p>
+
+Programmers can name their variables however they want as long as they follow the rules. However, it is advisable to use short, meaningful, and descriptive names—such as `studentId`, `firstName`, `month1`, or `_count`—and follow C# conventions (`camelCase` for local variables and `PascalCase` for classes and methods).
+
+*(Note: Contextual keywords such as `var`, `get`, `set`, and `where` carry special meaning only in specific syntax and remain valid identifiers elsewhere.)*
 
 **Case Sensitivity Sample:**
 
-![Case sensitivity source code](caseSensitiveCode.png)
+<figure style="text-align: center; margin: 16px 0;">
+  <img src="images/caseSensitiveCode.png" alt="Case sensitivity source code" style="display: block; margin: 0 auto; max-width: 100%;">
+  <figcaption style="margin-top: 6px; font-size: 0.9em; font-style: italic; opacity: 0.8;">Sample Code — Case Sensitivity</figcaption>
+</figure>
 
-![Case sensitivity output](caseSensitiveResult.png)
+<figure style="text-align: center; margin: 16px 0;">
+  <img src="images/caseSensitiveResult.png" alt="Case sensitivity output" style="display: block; margin: 0 auto; max-width: 100%;">
+  <figcaption style="margin-top: 6px; font-size: 0.9em; font-style: italic; opacity: 0.8;">Sample Output — Case Sensitivity</figcaption>
+</figure>
 
 * **Observation:** Running `dotnet run caseSensitive.cs` prints `Alice` and `Bob` separately, proving that `name` and `NAME` are treated as two distinct identifiers bound to separate memory cells.
+
+<p style="text-align: right; font-style: italic; opacity: 0.8; margin-top: 12px;">— Low Zhen Qi</p>
+
+---
 
 ---
 
 ### 1.2 Address
 
-The **address** is the memory location (or *l-value*) associated with a variable.
+The **address** is the memory location (or *l-value*) bound to a variable.
 
-* **Value types** (e.g., `int`, `double`, `bool`, `struct`) store their data directly inside the variable's memory cell (typically on the stack for local variables, or inline inside a containing object).
-* **Reference types** (e.g., `class`, `string`, arrays) store a **reference** to an object allocated on the managed heap.
-* **Aliasing:** Assigning one reference variable to another copies the reference, creating two names (**aliases**) that point to the same heap object. For value types, `ref` locals/parameters explicitly alias another variable's memory location.
-* **Managed Memory Restriction:** Safe C# prevents arbitrary pointer arithmetic because the Garbage Collector (GC) may relocate heap objects. Raw stack/pinned addresses require an `unsafe` block.
+| Variable Kind | Examples | What the Variable Cell Stores | Aliasing Mechanism |
+| :--- | :--- | :--- | :--- |
+| **Value Type** | `int`, `double`, `bool`, `struct` | Actual data directly (typically on the stack) | Explicit `ref` local or parameter |
+| **Reference Type** | `class`, `string`, arrays | Reference (pointer) to a managed heap object | Normal assignment (`arr2 = arr1`) |
 
-**Aliasing Proof (`addressAlias.cs`):**
+* **Safe memory rule:** Safe C# blocks raw pointer arithmetic because the Garbage Collector (GC) can relocate heap objects during cleanup. Direct memory address access requires an `unsafe` block.
 
-```csharp
-// Value-type aliasing with a ref local
-int x = 10;
-ref int aliasX = ref x;
-aliasX = 25;
-Console.WriteLine($"x = {x}, aliasX = {aliasX}");
+**Aliasing Sample:**
 
-// Reference-type aliasing (two names, one heap object)
-int[] arr1 = { 1, 2, 3 };
-int[] arr2 = arr1;
-arr2[0] = 99;
-Console.WriteLine($"arr1[0] = {arr1[0]}, Same object? {ReferenceEquals(arr1, arr2)}");
-```
+<figure style="text-align: center; margin: 16px 0;">
+  <img src="images/addressAliasCode.png" alt="Address aliasing source code" style="display: block; margin: 0 auto; max-width: 100%;">
+  <figcaption style="margin-top: 6px; font-size: 0.9em; font-style: italic; opacity: 0.8;">Sample Code — Address &amp; Aliasing</figcaption>
+</figure>
 
-* **Expected Output:**
-  * `x = 25, aliasX = 25`
-  * `arr1[0] = 99, Same object? True`
-* *(Optional — Raw Address Inspection with `unsafe`)*:
+<figure style="text-align: center; margin: 16px 0;">
+  <img src="images/addressAliasResult.png" alt="Address aliasing output" style="display: block; margin: 0 auto; max-width: 100%;">
+  <figcaption style="margin-top: 6px; font-size: 0.9em; font-style: italic; opacity: 0.8;">Sample Output — Address &amp; Aliasing</figcaption>
+</figure>
 
-```csharp
-#:property AllowUnsafeBlocks=true
-int a = 10;
-int b = 10;
-unsafe
-{
-    Console.WriteLine($"&a = 0x{(nuint)(&a):X}");
-    Console.WriteLine($"&b = 0x{(nuint)(&b):X}");
-}
-```
+* **Observation:** Modifying `copyX` leaves `x` unchanged because it holds a separate copy, while modifying `aliasX` updates `x` at the same address. Likewise, `arr2[0] = 99` updates `arr1[0]` and `ReferenceEquals` returns `True`, proving both names alias the same heap object.
 
-* **Observation:** Even though `a` and `b` hold the same value (`10`), they occupy distinct memory addresses. *(Add your `addressAlias` code & output screenshots here after testing.)*
+<p style="text-align: right; font-style: italic; opacity: 0.8; margin-top: 12px;">— Low Zhen Qi</p>
+
+<figure style="text-align: center; margin: 16px 0;">
+  <img src="images/addressAliasCode.png" alt="Address aliasing source code" style="display: block; margin: 0 auto; max-width: 100%;">
+  <figcaption style="margin-top: 6px; font-size: 0.9em; font-style: italic; opacity: 0.8;">Sample Code — Address Aliasing</figcaption>
+</figure>
+<figure style="text-align: center; margin: 16px 0;">
+  <img src="images/addressAliasResult.png" alt="Address aliasing output" style="display: block; margin: 0 auto; max-width: 100%;">
+  <figcaption style="margin-top: 6px; font-size: 0.9em; font-style: italic; opacity: 0.8;">Sample Output — Address Aliasing</figcaption>
+</figure>
+
+
+* **Observation:** Even though `a` and `b` hold the same value (`10`), they occupy distinct memory addresses.
+
+<p style="text-align: right; font-style: italic; opacity: 0.8; margin-top: 12px;">— Low Zhen Qi</p>
 
 ---
 
@@ -120,7 +140,21 @@ class Config
 ```
 
 * **Expected Output:** `MaxRetries=3, Port=8080, DefaultCount=0`
-* **Observation:** `MaxRetries` is substituted at compile time, `Port` is bound at construction time, and `DefaultCount` defaults to `0`, whereas an unassigned local is rejected at compile time (`CS0165`). *(Add your `valueRules` code & output screenshots here after testing.)*
+
+<!-- Uncomment after saving screenshots into images/
+<figure style="text-align: center; margin: 16px 0;">
+  <img src="images/valueRulesCode.png" alt="Value rules source code" style="display: block; margin: 0 auto; max-width: 100%;">
+  <figcaption style="margin-top: 6px; font-size: 0.9em; font-style: italic; opacity: 0.8;">Sample Code — Value, Defaults &amp; Constants</figcaption>
+</figure>
+<figure style="text-align: center; margin: 16px 0;">
+  <img src="images/valueRulesResult.png" alt="Value rules output" style="display: block; margin: 0 auto; max-width: 100%;">
+  <figcaption style="margin-top: 6px; font-size: 0.9em; font-style: italic; opacity: 0.8;">Sample Output — Value, Defaults &amp; Constants</figcaption>
+</figure>
+-->
+
+* **Observation:** `MaxRetries` is substituted at compile time, `Port` is bound at construction time, and `DefaultCount` defaults to `0`, whereas an unassigned local is rejected at compile time (`CS0165`).
+
+<p style="text-align: right; font-style: italic; opacity: 0.8; margin-top: 12px;">— Low Zhen Qi</p>
 
 ---
 
@@ -152,7 +186,19 @@ Console.WriteLine($"flex: {flex} ({flex.GetType().Name})");
 * **Expected Output:**
   * `count: Int32, ratio: 42, truncated: 3, optional: null`
   * `flex: 100 (Int32)`
-* *(Add your `typeBinding` code & output screenshots here after testing.)*
+
+<!-- Uncomment after saving screenshots into images/
+<figure style="text-align: center; margin: 16px 0;">
+  <img src="images/typeBindingCode.png" alt="Type binding source code" style="display: block; margin: 0 auto; max-width: 100%;">
+  <figcaption style="margin-top: 6px; font-size: 0.9em; font-style: italic; opacity: 0.8;">Sample Code — Type Binding</figcaption>
+</figure>
+<figure style="text-align: center; margin: 16px 0;">
+  <img src="images/typeBindingResult.png" alt="Type binding output" style="display: block; margin: 0 auto; max-width: 100%;">
+  <figcaption style="margin-top: 6px; font-size: 0.9em; font-style: italic; opacity: 0.8;">Sample Output — Type Binding</figcaption>
+</figure>
+-->
+
+<p style="text-align: right; font-style: italic; opacity: 0.8; margin-top: 12px;">— Low Zhen Qi</p>
 
 ---
 
@@ -197,7 +243,19 @@ class Counter
   * `s_total=1, localCount=1, temp[0]=1`
   * `s_total=2, localCount=1, temp[0]=2`
   * `s_total=3, localCount=1, temp[0]=3`
-* *(Add your `lifetimeDemo` code & output screenshots here after testing.)*
+
+<!-- Uncomment after saving screenshots into images/
+<figure style="text-align: center; margin: 16px 0;">
+  <img src="images/lifetimeDemoCode.png" alt="Lifetime demo source code" style="display: block; margin: 0 auto; max-width: 100%;">
+  <figcaption style="margin-top: 6px; font-size: 0.9em; font-style: italic; opacity: 0.8;">Sample Code — Variable Lifetime</figcaption>
+</figure>
+<figure style="text-align: center; margin: 16px 0;">
+  <img src="images/lifetimeDemoResult.png" alt="Lifetime demo output" style="display: block; margin: 0 auto; max-width: 100%;">
+  <figcaption style="margin-top: 6px; font-size: 0.9em; font-style: italic; opacity: 0.8;">Sample Output — Variable Lifetime</figcaption>
+</figure>
+-->
+
+<p style="text-align: right; font-style: italic; opacity: 0.8; margin-top: 12px;">— Low Zhen Qi</p>
 
 ---
 
@@ -239,4 +297,16 @@ class ScopeDemo
   * `Local value = 20, Field this.value = 100`
   * `Loop 1 i = 0`
   * `Loop 2 i = 10`
-* *(Add your `scopeRules` code & output screenshots here after testing.)*
+
+<!-- Uncomment after saving screenshots into images/
+<figure style="text-align: center; margin: 16px 0;">
+  <img src="images/scopeRulesCode.png" alt="Scope rules source code" style="display: block; margin: 0 auto; max-width: 100%;">
+  <figcaption style="margin-top: 6px; font-size: 0.9em; font-style: italic; opacity: 0.8;">Sample Code — Scope &amp; Shadowing</figcaption>
+</figure>
+<figure style="text-align: center; margin: 16px 0;">
+  <img src="images/scopeRulesResult.png" alt="Scope rules output" style="display: block; margin: 0 auto; max-width: 100%;">
+  <figcaption style="margin-top: 6px; font-size: 0.9em; font-style: italic; opacity: 0.8;">Sample Output — Scope &amp; Shadowing</figcaption>
+</figure>
+-->
+
+<p style="text-align: right; font-style: italic; opacity: 0.8; margin-top: 12px;">— Low Zhen Qi</p>
